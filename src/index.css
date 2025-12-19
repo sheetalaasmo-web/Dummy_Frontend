@@ -1,0 +1,319 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    /* Berry Light Theme */
+    --background: 280 20% 98%;
+    --foreground: 280 50% 10%;
+    
+    --card: 280 30% 96%;
+    --card-foreground: 280 50% 10%;
+    
+    --popover: 280 30% 98%;
+    --popover-foreground: 280 50% 10%;
+    
+    --primary: 280 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 320 60% 60%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 280 20% 92%;
+    --muted-foreground: 280 20% 45%;
+    
+    --accent: 330 85% 60%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    --border: 280 20% 88%;
+    --input: 280 20% 88%;
+    --ring: 280 70% 50%;
+    
+    --radius: 0.75rem;
+    
+    /* Berry specific tokens */
+    --berry-deep: 280 70% 35%;
+    --berry-vibrant: 280 80% 55%;
+    --berry-light: 280 60% 75%;
+    --berry-glow: 280 100% 70%;
+    --neon-pink: 330 100% 60%;
+    --neon-pink-glow: 330 100% 70%;
+    
+    /* Glass effect */
+    --glass-bg: 280 30% 98% / 0.7;
+    --glass-border: 280 30% 90% / 0.5;
+    
+    /* Highlights */
+    --highlight-high: 0 84% 60%;
+    --highlight-low: 142 76% 45%;
+    
+    /* Font settings */
+    --font-family: 'Inter', sans-serif;
+    --font-size-base: 16px;
+    
+    --sidebar-background: 280 25% 95%;
+    --sidebar-foreground: 280 50% 15%;
+    --sidebar-primary: 280 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 280 30% 90%;
+    --sidebar-accent-foreground: 280 50% 15%;
+    --sidebar-border: 280 20% 88%;
+    --sidebar-ring: 280 70% 50%;
+  }
+
+  .dark {
+    /* Berry Dark Theme */
+    --background: 280 40% 6%;
+    --foreground: 280 10% 95%;
+    
+    --card: 280 35% 10%;
+    --card-foreground: 280 10% 95%;
+    
+    --popover: 280 35% 8%;
+    --popover-foreground: 280 10% 95%;
+    
+    --primary: 280 80% 60%;
+    --primary-foreground: 280 40% 6%;
+    
+    --secondary: 330 70% 55%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 280 30% 15%;
+    --muted-foreground: 280 15% 60%;
+    
+    --accent: 330 90% 60%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --border: 280 30% 18%;
+    --input: 280 30% 18%;
+    --ring: 280 80% 60%;
+    
+    /* Berry specific tokens - dark */
+    --berry-deep: 280 60% 45%;
+    --berry-vibrant: 280 85% 65%;
+    --berry-light: 280 70% 80%;
+    --berry-glow: 280 100% 75%;
+    --neon-pink: 330 100% 65%;
+    --neon-pink-glow: 330 100% 75%;
+    
+    /* Glass effect - dark */
+    --glass-bg: 280 40% 12% / 0.8;
+    --glass-border: 280 40% 25% / 0.4;
+    
+    /* Highlights */
+    --highlight-high: 0 80% 55%;
+    --highlight-low: 142 70% 50%;
+    
+    --sidebar-background: 280 40% 8%;
+    --sidebar-foreground: 280 10% 90%;
+    --sidebar-primary: 280 80% 60%;
+    --sidebar-primary-foreground: 280 40% 6%;
+    --sidebar-accent: 280 35% 15%;
+    --sidebar-accent-foreground: 280 10% 90%;
+    --sidebar-border: 280 30% 18%;
+    --sidebar-ring: 280 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    font-size: var(--font-size-base, 16px);
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-family, 'Inter', sans-serif);
+  }
+  
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* Glass card effect */
+  .glass-card {
+    @apply backdrop-blur-xl border;
+    background: hsl(var(--glass-bg));
+    border-color: hsl(var(--glass-border));
+  }
+  
+  /* Neon glow effects */
+  .neon-glow {
+    box-shadow: 0 0 20px hsl(var(--berry-glow) / 0.4),
+                0 0 40px hsl(var(--berry-glow) / 0.2);
+  }
+  
+  .neon-glow-pink {
+    box-shadow: 0 0 20px hsl(var(--neon-pink-glow) / 0.4),
+                0 0 40px hsl(var(--neon-pink-glow) / 0.2);
+  }
+  
+  /* Highlight animations */
+  .highlight-high {
+    animation: blink-red 1s ease-in-out infinite;
+    box-shadow: 0 0 15px hsl(var(--highlight-high) / 0.6);
+  }
+  
+  .highlight-low {
+    animation: pulse-green 2s ease-in-out infinite;
+    box-shadow: 0 0 15px hsl(var(--highlight-low) / 0.5);
+  }
+  
+  @keyframes blink-red {
+    0%, 100% {
+      border-color: hsl(var(--highlight-high));
+      box-shadow: 0 0 15px hsl(var(--highlight-high) / 0.6);
+    }
+    50% {
+      border-color: hsl(var(--highlight-high) / 0.5);
+      box-shadow: 0 0 25px hsl(var(--highlight-high) / 0.8);
+    }
+  }
+  
+  @keyframes pulse-green {
+    0%, 100% {
+      border-color: hsl(var(--highlight-low));
+      box-shadow: 0 0 10px hsl(var(--highlight-low) / 0.5);
+    }
+    50% {
+      border-color: hsl(var(--highlight-low) / 0.7);
+      box-shadow: 0 0 20px hsl(var(--highlight-low) / 0.7);
+    }
+  }
+  
+  /* Berry button styles */
+  .btn-berry {
+    @apply bg-primary text-primary-foreground hover:opacity-90 transition-all duration-200;
+    box-shadow: 0 4px 15px hsl(var(--primary) / 0.3);
+  }
+  
+  .btn-berry:hover {
+    box-shadow: 0 6px 20px hsl(var(--primary) / 0.4);
+    transform: translateY(-1px);
+  }
+  
+  .btn-neon {
+    @apply bg-accent text-accent-foreground hover:opacity-90 transition-all duration-200;
+    box-shadow: 0 4px 15px hsl(var(--accent) / 0.3);
+  }
+  
+  .btn-neon:hover {
+    box-shadow: 0 6px 20px hsl(var(--accent) / 0.5);
+    transform: translateY(-1px);
+  }
+  
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px hsl(var(--primary) / 0.15);
+  }
+  
+  /* Digit/Card tile styles */
+  .tile {
+    @apply glass-card rounded-xl p-3 cursor-pointer transition-all duration-200;
+  }
+  
+  .tile:hover {
+    @apply scale-105;
+    box-shadow: 0 8px 25px hsl(var(--primary) / 0.2);
+  }
+  
+  /* Bottom navigation mobile */
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 glass-card border-t z-50;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.5);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.7);
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from { 
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  /* No animations class */
+  .no-animations * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
